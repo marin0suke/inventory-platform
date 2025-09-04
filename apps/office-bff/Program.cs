@@ -1,0 +1,32 @@
+var builder = WebApplication.CreateBuilder(args);
+
+// --- Swagger for easy local discovery ---
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// --- CORS: allow only the Office web dev origin (tight, explicit) ---
+const string DevCors = "DevCors";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(DevCors, policy =>
+        policy.WithOrigins("http://localhost:5173")  // Office web
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
+var app = builder.Build();
+
+// Use CORS in dev. In prod, you'd scope by env and be stricter.
+app.UseCors(DevCors);
+
+// Swagger UI is great while iterating locally
+app.UseSwagger();
+app.UseSwaggerUI();
+
+// --- Health endpoint: probes + quick sanity check ---
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
+// --- Tiny ping for Step 3 wiring from the frontend ---
+app.MapGet("/api/ping", () => Results.Ok(new { message = "Hello from Office BFF" }));
+
+app.Run();
