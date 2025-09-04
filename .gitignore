@@ -9,3 +9,12 @@ dist/
 # Environment
 .env
 .env.*
+
+# --- .NET build outputs ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+*.http
