@@ -1,3 +1,5 @@
+using InventoryPlatform.Application.ServerInfo;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // --- Swagger for easy local discovery ---
@@ -14,6 +16,8 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+builder.Services.AddScoped<ServerInfoService>();
+
 var app = builder.Build();
 
 // Use CORS in dev. In prod, you'd scope by env and be stricter.
@@ -27,6 +31,6 @@ app.UseSwaggerUI();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 // --- Tiny ping for Step 3 wiring from the frontend ---
-app.MapGet("/api/ping", () => Results.Ok(new { message = "Hello from Office BFF" }));
+app.MapGet("/api/ping", (ServerInfoService svc) => Results.Ok(new { message = svc.GetMessage() }));
 
 app.Run();
