@@ -1,4 +1,5 @@
 using InventoryPlatform.Application.ServerInfo;
+using InventoryPlatform.Application.Orders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddScoped<ServerInfoService>();
+builder.Services.AddSingleton<SubmitOrderService>(); // phase2.
 
 var app = builder.Build();
 
@@ -30,7 +32,18 @@ app.UseSwaggerUI();
 // --- Health endpoint: probes + quick sanity check ---
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
-// --- Tiny ping for Step 3 wiring from the frontend ---
+// --- Tiny ping for phase 1 wiring from the frontend ---
 app.MapGet("/api/ping", (ServerInfoService svc) => Results.Ok(new { message = svc.GetMessage() }));
+
+app.MapPost("/api/orders", (SubmitOrderService svc, OrderDto dto) => // phase2. POST command submit an order.
+{
+    var order = svc.Submit(dto.Customer, dto.Product, dto.Quantity);
+    return Results.Ok(order);
+});
+
+app.MapGet("/api/orders", (SubmitOrderService svc) => // phase2. GET query fetch all orders.
+{
+    return Results.Ok(svc.GetAll());
+});
 
 app.Run();
