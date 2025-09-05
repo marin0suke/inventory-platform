@@ -1,4 +1,4 @@
-namespace InventoryPlatform.Domain;
+namespace InventoryPlatform.Domain.Models;
 
 public class Order
 {
