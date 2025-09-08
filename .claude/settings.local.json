@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ide__getDiagnostics",
+      "Bash(dotnet build)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(node:*)",
+      "Bash(npm run dev:*)",
+      "Read(//usr/local/bin/**)",
+      "Bash(command:*)",
+      "Bash(nvm list:*)",
+      "Bash(nvm use:*)",
+      "Bash(echo $PATH)",
+      "Bash(source:*)",
+      "Bash(bash -c \"source ~/.nvm/nvm.sh; nvm use v20.19.0; cd /Users/marinamonk/repos/inventory-platform/apps/office-web; npm run dev\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
