@@ -13,14 +13,15 @@ public class SubmitOrderUseCase
 
     public async Task<Order> ExecuteAsync(string customer, string product, int quantity, CancellationToken ct = default)
     {
-        // Create new order (using current simple structure)
         var order = new Order();
         
-        // TODO: Once we enhance Order domain model:
-        // - Add customer information to Order
-        // - Create OrderLine with ProductId, Quantity, UnitPrice
-        // - Call order.AddLine(productId, quantity, unitPrice)
-        // - Call order.Submit(submittedBy)
+        // Add order line with product details
+        var productId = Guid.NewGuid(); // In real system, this would come from a product catalog
+        var unitPrice = new Money(999.99m, "NZD"); // Hardcoded for testing
+        order.AddLine(productId, quantity, unitPrice);
+        
+        // Submit the order
+        order.Submit(customer);
         
         await _orderRepository.AddAsync(order, ct);
         await _orderRepository.SaveChangesAsync(ct);
