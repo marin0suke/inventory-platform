@@ -23,11 +23,20 @@ namespace InventoryPlatform.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ApprovedBy")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Status")
                         .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SubmittedBy")
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<long>("Version")
@@ -36,7 +45,9 @@ namespace InventoryPlatform.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Orders", (string)null);
+                    b.HasIndex("Status");
+
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("InventoryPlatform.Domain.Orders.Order", b =>
@@ -46,19 +57,16 @@ namespace InventoryPlatform.Infrastructure.Migrations
                             b1.Property<Guid>("OrderId")
                                 .HasColumnType("TEXT");
 
-                            b1.Property<int>("Id")
-                                .ValueGeneratedOnAdd()
-                                .HasColumnType("INTEGER");
-
                             b1.Property<Guid>("ProductId")
+                                .ValueGeneratedOnAdd()
                                 .HasColumnType("TEXT");
 
                             b1.Property<int>("Quantity")
                                 .HasColumnType("INTEGER");
 
-                            b1.HasKey("OrderId", "Id");
+                            b1.HasKey("OrderId", "ProductId");
 
-                            b1.ToTable("OrderLine", (string)null);
+                            b1.ToTable("OrderLines", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("OrderId");
@@ -68,8 +76,8 @@ namespace InventoryPlatform.Infrastructure.Migrations
                                     b2.Property<Guid>("OrderLineOrderId")
                                         .HasColumnType("TEXT");
 
-                                    b2.Property<int>("OrderLineId")
-                                        .HasColumnType("INTEGER");
+                                    b2.Property<Guid>("OrderLineProductId")
+                                        .HasColumnType("TEXT");
 
                                     b2.Property<decimal>("Amount")
                                         .HasColumnType("decimal(18,2)");
@@ -79,12 +87,12 @@ namespace InventoryPlatform.Infrastructure.Migrations
                                         .HasMaxLength(3)
                                         .HasColumnType("TEXT");
 
-                                    b2.HasKey("OrderLineOrderId", "OrderLineId");
+                                    b2.HasKey("OrderLineOrderId", "OrderLineProductId");
 
-                                    b2.ToTable("OrderLine", (string)null);
+                                    b2.ToTable("OrderLines");
 
                                     b2.WithOwner()
-                                        .HasForeignKey("OrderLineOrderId", "OrderLineId");
+                                        .HasForeignKey("OrderLineOrderId", "OrderLineProductId");
                                 });
 
                             b1.Navigation("UnitPrice")

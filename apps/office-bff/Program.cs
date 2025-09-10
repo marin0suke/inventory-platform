@@ -32,6 +32,7 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 // Clean Architecture Use Cases
 builder.Services.AddScoped<SubmitOrderUseCase>();
 builder.Services.AddScoped<GetAllOrdersQuery>();
+builder.Services.AddScoped<GetOrderForReviewQuery>();
 
 // Old service - keeping for now during transition
 builder.Services.AddSingleton<SubmitOrderService>(); // phase2. - will be replaced with use cases
@@ -74,6 +75,19 @@ app.MapPost("/api/orders/legacy", (SubmitOrderService svc, OrderDto dto) => // p
 app.MapGet("/api/orders/legacy", (SubmitOrderService svc) => // phase2. GET query fetch all orders.
 {
     return Results.Ok(svc.GetAll());
+});
+
+app.MapGet("/api/orders/{orderId:guid}/review", async (
+    GetOrderForReviewQuery query,
+    Guid orderId,
+    CancellationToken ct
+) =>
+{
+    var order = await query.ExecuteAsync(orderId, ct);
+
+    return order is null
+        ? Results.NotFound(new { error = $"Order {orderId} not found or not submitted" })
+        : Results.Ok(order);
 });
 
 app.Run();
