@@ -1,5 +1,5 @@
-# Acme Inventory Platform
-Incremental build. Step 1 = office-web only.
+# Inventory Platform
+Incremental build.
 
 ## Philosophy
 - BFF Pattern: one backend per frontend (Office/Warehouse/Sales)
