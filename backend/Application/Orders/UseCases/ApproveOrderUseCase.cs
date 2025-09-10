@@ -1,10 +1,8 @@
-
-
 using InventoryPlatform.Domain.Orders;
 
 namespace InventoryPlatform.Application.Orders.UseCases;
 
-public class ApproveOrderUseCase
+public class ApproveOrderUseCase : IApproveOrderUseCase
 {
     private readonly IOrderRepository _orderRepository;
 

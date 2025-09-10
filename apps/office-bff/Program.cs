@@ -4,6 +4,8 @@ using InventoryPlatform.Application.Orders.UseCases;
 using Microsoft.EntityFrameworkCore;
 using InventoryPlatform.Infrastructure.Persistence;
 using InventoryPlatform.Infrastructure.Persistence.Repositories;
+using Office.Bff.Contracts;
+using Microsoft.AspNetCore.Mvc;
 
 
 
@@ -28,11 +30,13 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddScoped<ServerInfoService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IApproveOrderUseCase, ApproveOrderUseCase>(); // phase 2 7.6 happy path.
 
 // Clean Architecture Use Cases
 builder.Services.AddScoped<SubmitOrderUseCase>();
 builder.Services.AddScoped<GetAllOrdersQuery>();
 builder.Services.AddScoped<GetOrderForReviewQuery>();
+
 
 // Old service - keeping for now during transition
 builder.Services.AddSingleton<SubmitOrderService>(); // phase2. - will be replaced with use cases
@@ -89,5 +93,16 @@ app.MapGet("/api/orders/{orderId:guid}/review", async (
         ? Results.NotFound(new { error = $"Order {orderId} not found or not submitted" })
         : Results.Ok(order);
 });
+
+
+app.MapPost("/api/orders/approve", async (
+    [FromBody] ApproveOrderRequestDto dto,
+    IApproveOrderUseCase useCase) =>
+{
+    await useCase.ExecuteAsync(dto.OrderId, dto.ApprovedBy, dto.expectedTotal);
+    return Results.NoContent();
+});
+
+
 
 app.Run();
