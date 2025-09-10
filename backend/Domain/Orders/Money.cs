@@ -3,7 +3,7 @@ namespace InventoryPlatform.Domain.Orders;
 public class Money
 {
     public decimal Amount { get; private set; }
-    public string Currency { get; private set; }
+    public string Currency { get; private set; } = null!; // EF will populate. null-forgiving initialiser.
 
     public Money(decimal amount, string currency)
     {
@@ -18,7 +18,7 @@ public class Money
 
     private Money() { }
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj is Money other)
             return Amount == other.Amount && Currency == other.Currency;

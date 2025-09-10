@@ -60,7 +60,7 @@ public class Order
     public Money GetTotal() // phase2 step 7.1.
     {
         if (!_lines.Any())
-            return new Money(0, "USD");
+            return new Money(0, "NZD");
 
         var currency = _lines.First().UnitPrice.Currency;
 
