@@ -15,7 +15,8 @@
       "Bash(source:*)",
       "Bash(bash -c \"source ~/.nvm/nvm.sh; nvm use v20.19.0; cd /Users/marinamonk/repos/inventory-platform/apps/office-web; npm run dev\")",
       "Bash(dotnet run:*)",
-      "Bash(dotnet new:*)"
+      "Bash(dotnet new:*)",
+      "Bash(npm --version)"
     ],
     "deny": [],
     "ask": []

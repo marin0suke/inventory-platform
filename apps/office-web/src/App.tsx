@@ -1,6 +1,11 @@
 import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import OrderReview from "./pages/OrderReview";
+import NotFound from "./pages/NotFound";
+import Layout from "./components/Layout";
 
-function App() {
+const App = () => {
   const [msg, setMsg] = useState<string>("");
 
   async function pingBff() {
@@ -10,11 +15,16 @@ function App() {
   }
 
   return (
-    <div>
-      <h1>Office Web</h1>
-      <button onClick={pingBff}>Ping BFF</button>
-      <p>{msg}</p>
-    </div>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/review" element={<OrderReview />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
+    
   );
 }
 
