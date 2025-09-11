@@ -1,20 +1,20 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import OrderReview from "./pages/OrderReview";
+import NotFound from "./pages/NotFound";
+import AppLayout from "./layouts/AppLayout";
 
-function App() {
-  const [msg, setMsg] = useState<string>("");
-
-  async function pingBff() {
-    const res = await fetch(`${import.meta.env.VITE_API_BASE}/api/ping`);
-    const data = await res.json();
-    setMsg(data.message);
-  }
-
+const App = () => {
   return (
-    <div>
-      <h1>Office Web</h1>
-      <button onClick={pingBff}>Ping BFF</button>
-      <p>{msg}</p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<AppLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="review" element={<OrderReview />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

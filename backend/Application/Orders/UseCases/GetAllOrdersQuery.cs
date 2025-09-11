@@ -13,11 +13,7 @@ public class GetAllOrdersQuery
 
     public async Task<IReadOnlyList<Order>> ExecuteAsync(int skip = 0, int take = 50, CancellationToken ct = default)
     {
-        // For now, get pending orders. Later this could be enhanced to:
-        // - Get orders by different criteria
-        // - Support different sorting options  
-        // - Return DTOs instead of domain objects
-        
-        return await _orderRepository.GetPendingAsync(skip, take, ct);
+        // Get all orders regardless of status
+        return await _orderRepository.GetAllAsync(skip, take, ct);
     }
 }

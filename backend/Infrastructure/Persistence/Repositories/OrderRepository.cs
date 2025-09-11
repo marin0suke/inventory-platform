@@ -30,6 +30,16 @@ public class OrderRepository : IOrderRepository
             .ToListAsync(ct);
     }
 
+    public async Task<IReadOnlyList<Order>> GetAllAsync(int skip, int take, CancellationToken ct = default)
+    {
+        return await _context.Orders
+            .Include(o => o.Lines)
+            .Skip(skip)
+            .Take(take)
+            .AsNoTracking()
+            .ToListAsync(ct);
+    }
+
     public async Task AddAsync(Order order, CancellationToken ct = default)
     {
         await _context.Orders.AddAsync(order, ct);
