@@ -8,6 +8,9 @@ public class Order
     public OrderStatus Status { get; private set; } = OrderStatus.Pending;
     public IReadOnlyCollection<OrderLine> Lines => _lines.AsReadOnly();
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+
+    public DateTime? ShippedAt { get; private set; } // phase 3
+    public string ShippedBy { get; private set; } // phase 3
     public string? SubmittedBy { get; private set; } // phase2 step7. adding business traceability.
     public string? ApprovedBy { get; private set; } // phase2 step7. adding business traceability.
 
@@ -69,5 +72,15 @@ public class Order
 
         var total = _lines.Sum(line => line.UnitPrice.Amount * line.Quantity);
         return new Money(total, currency);
+    }
+
+    public void MarkAsShipped(string shippedBy) // phase 3 warehouse bff use case.
+    {
+        if (Status != OrderStatus.Approved)
+            throw new InvalidOperationException("Only approved orders can be shipped.");
+
+        Status = OrderStatus.Shipped;
+        ShippedAt = DateTime.UtcNow;
+        ShippedBy = shippedBy;
     }
 }

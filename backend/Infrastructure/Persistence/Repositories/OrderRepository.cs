@@ -49,4 +49,12 @@ public class OrderRepository : IOrderRepository
     {
         await _context.SaveChangesAsync(ct);
     }
+
+    public async Task<IReadOnlyList<Order>> GetApprovedAsync(CancellationToken ct)
+    {
+        return await _context.Orders
+            .Include(o => o.Lines)
+            .Where(o => o.Status == OrderStatus.Approved)
+            .ToListAsync(ct);
+    }
 }
