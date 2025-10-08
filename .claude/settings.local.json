@@ -18,7 +18,8 @@
       "Bash(dotnet new:*)",
       "Bash(npm --version)",
       "Bash(dotnet test:*)",
-      "Bash(sqlite3:*)"
+      "Bash(sqlite3:*)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []
