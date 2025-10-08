@@ -10,10 +10,26 @@ interface OrderFulfillmentState {
   error: string | null;
 }
 
+interface ShippingState {
+  shippingOrderId: string | null;
+  isShipping: boolean;
+  shippedBy: string;
+  showShipModal: boolean;
+  error: string | null;
+}
+
 export default function OrderFulfillment() {
   const [state, setState] = useState<OrderFulfillmentState>({
     orders: [],
     loading: true,
+    error: null,
+  });
+
+  const [shippingState, setShippingState] = useState<ShippingState>({
+    shippingOrderId: null,
+    isShipping: false,
+    shippedBy: '',
+    showShipModal: false,
     error: null,
   });
 
@@ -33,6 +49,69 @@ export default function OrderFulfillment() {
 
     fetchOrders();
   }, []);
+
+  const handleShipOrderClick = (orderId: string) => {
+    setShippingState({
+      shippingOrderId: orderId,
+      isShipping: false,
+      shippedBy: '',
+      showShipModal: true,
+      error: null,
+    });
+  };
+
+  const handleShipOrderConfirm = async () => {
+    if (!shippingState.shippedBy.trim()) {
+      setShippingState(prev => ({ ...prev, error: 'Shipper name is required' }));
+      return;
+    }
+
+    if (!shippingState.shippingOrderId) return;
+
+    setShippingState(prev => ({ ...prev, isShipping: true, error: null }));
+
+    try {
+      await warehouseApi.shipOrder(shippingState.shippingOrderId, shippingState.shippedBy.trim());
+
+      // Remove shipped order from the list
+      setState(prev => ({
+        ...prev,
+        orders: prev.orders.filter(order => order.id !== shippingState.shippingOrderId)
+      }));
+
+      // Close modal and reset shipping state
+      setShippingState({
+        shippingOrderId: null,
+        isShipping: false,
+        shippedBy: '',
+        showShipModal: false,
+        error: null,
+      });
+
+      // Show success feedback (could be enhanced with a toast notification)
+      alert('Order shipped successfully!');
+    } catch (error) {
+      const errorMessage = error instanceof ApiError
+        ? `Failed to ship order: ${error.message}`
+        : `Network error: ${error}`;
+
+      setShippingState(prev => ({
+        ...prev,
+        error: errorMessage,
+        isShipping: false
+      }));
+    }
+  };
+
+  const handleShipOrderCancel = () => {
+    setShippingState({
+      shippingOrderId: null,
+      isShipping: false,
+      shippedBy: '',
+      showShipModal: false,
+      error: null,
+    });
+  };
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-NZ', {
@@ -184,11 +263,9 @@ export default function OrderFulfillment() {
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                   <button
-                    className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded text-sm"
-                    onClick={() => {
-                      // TODO: Implement ship order functionality
-                      alert(`Ship order ${order.id.substring(0, 8)}... - Coming in next commit!`);
-                    }}
+                    className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded text-sm disabled:bg-gray-400"
+                    onClick={() => handleShipOrderClick(order.id)}
+                    disabled={shippingState.isShipping}
                   >
                     Ship Order
                   </button>
@@ -198,6 +275,64 @@ export default function OrderFulfillment() {
           </tbody>
         </table>
       </div>
+
+      {/* Ship Order Modal */}
+      {shippingState.showShipModal && (
+        <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+          <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div className="mt-3 text-center">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">
+                Ship Order
+              </h3>
+              <p className="text-sm text-gray-500 mb-4">
+                Order ID: {shippingState.shippingOrderId?.substring(0, 8)}...
+              </p>
+
+              <div className="mb-4">
+                <label htmlFor="shippedBy" className="block text-sm font-medium text-gray-700 mb-2">
+                  Shipped by (your name):
+                </label>
+                <input
+                  type="text"
+                  id="shippedBy"
+                  value={shippingState.shippedBy}
+                  onChange={(e) => setShippingState(prev => ({
+                    ...prev,
+                    shippedBy: e.target.value,
+                    error: null
+                  }))}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="Enter your name"
+                  disabled={shippingState.isShipping}
+                />
+              </div>
+
+              {shippingState.error && (
+                <div className="mb-4 p-2 bg-red-100 border border-red-400 text-red-700 rounded">
+                  {shippingState.error}
+                </div>
+              )}
+
+              <div className="flex justify-center space-x-4">
+                <button
+                  onClick={handleShipOrderCancel}
+                  disabled={shippingState.isShipping}
+                  className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded disabled:bg-gray-200"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleShipOrderConfirm}
+                  disabled={shippingState.isShipping || !shippingState.shippedBy.trim()}
+                  className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded disabled:bg-gray-400"
+                >
+                  {shippingState.isShipping ? 'Shipping...' : 'Ship Order'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
