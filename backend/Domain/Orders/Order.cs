@@ -10,7 +10,7 @@ public class Order
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
     public DateTime? ShippedAt { get; private set; } // phase 3
-    public string ShippedBy { get; private set; } // phase 3
+    public string? ShippedBy { get; private set; } // phase 3
     public string? SubmittedBy { get; private set; } // phase2 step7. adding business traceability.
     public string? ApprovedBy { get; private set; } // phase2 step7. adding business traceability.
 
