@@ -57,7 +57,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapGet("/api/ping", (ServerInfoService svc) => Results.Ok(new { message = svc.GetMessage() }));
 
 // Clean Architecture endpoints
-app.MapPost("/api/orders", async (SubmitOrderUseCase useCase, OrderDto dto) => 
+app.MapPost("/api/orders", async (SubmitOrderUseCase useCase, OfficeOrderDto dto) => 
 {
     var order = await useCase.ExecuteAsync(dto.Customer, dto.Product, dto.Quantity);
     return Results.Ok(order);
@@ -70,7 +70,7 @@ app.MapGet("/api/orders", async (GetAllOrdersQuery query) =>
 });
 
 // Legacy endpoints - keeping for comparison during transition
-app.MapPost("/api/orders/legacy", (SubmitOrderService svc, OrderDto dto) => // phase2. POST command submit an order.
+app.MapPost("/api/orders/legacy", (SubmitOrderService svc, OfficeOrderDto dto) => // phase2. POST command submit an order.
 {
     var order = svc.Submit(dto.Customer, dto.Product, dto.Quantity);
     return Results.Ok(order);
