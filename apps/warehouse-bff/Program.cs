@@ -1,5 +1,7 @@
 using InventoryPlatform.Application.Orders.UseCases;
+using InventoryPlatform.Application.Orders;
 using InventoryPlatform.Infrastructure.Persistence;
+using InventoryPlatform.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 // DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Register repository and handlers
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<GetApprovedOrdersHandler>();
+builder.Services.AddScoped<MarkOrderAsShippedHandler>();
 
 // Swagger + minimal API setup
 builder.Services.AddEndpointsApiExplorer();
@@ -36,11 +43,29 @@ app.MapPost("/orders/{id}/ship", async (
     MarkOrderAsShippedHandler handler,
     CancellationToken ct) =>
 {
-    await handler.Handle(new MarkOrderAsShippedCommand(id, body.ShippedBy), ct);
-    return Results.NoContent();
+    // Validate input
+    if (string.IsNullOrWhiteSpace(body.ShippedBy))
+        return Results.BadRequest("ShippedBy is required");
+
+    try
+    {
+        await handler.Handle(new MarkOrderAsShippedCommand(id, body.ShippedBy), ct);
+        return Results.NoContent();
+    }
+    catch (InvalidOperationException ex) when (ex.Message.Contains("Order not found"))
+    {
+        return Results.NotFound();
+    }
+    catch (InvalidOperationException)
+    {
+        return Results.BadRequest();
+    }
 });
 
 app.Run();
 
 public record ShipRequest(string ShippedBy);
+
+// Make Program class accessible for testing
+public partial class Program { }
 
