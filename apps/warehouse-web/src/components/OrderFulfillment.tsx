@@ -144,12 +144,25 @@ export default function OrderFulfillment() {
 
   if (state.loading) {
     return (
-      <div className="bg-white shadow rounded-lg p-6">
-        <div className="animate-pulse">
-          <div className="h-4 bg-gray-200 rounded w-1/4 mb-4"></div>
-          <div className="space-y-3">
+      <div className="bg-white shadow rounded-lg overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-200">
+          <div className="animate-pulse">
+            <div className="h-6 bg-gray-200 rounded w-1/4"></div>
+          </div>
+        </div>
+        <div className="p-6">
+          <div className="animate-pulse space-y-4">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-16 bg-gray-200 rounded"></div>
+              <div key={i} className="border border-gray-200 rounded-lg p-4">
+                <div className="flex justify-between items-start">
+                  <div className="flex-1 space-y-3">
+                    <div className="h-4 bg-gray-200 rounded w-1/4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/3"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                  </div>
+                  <div className="ml-4 h-8 w-24 bg-gray-200 rounded"></div>
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -159,15 +172,13 @@ export default function OrderFulfillment() {
 
   if (state.error) {
     return (
-      <div className="bg-white shadow rounded-lg p-6">
+      <div className="bg-white shadow rounded-lg p-8">
         <div className="text-center">
-          <div className="text-red-500 text-lg font-semibold mb-2">
-            Failed to Load Orders
-          </div>
-          <p className="text-gray-600 mb-4">{state.error}</p>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">Failed to Load Orders</h3>
+          <p className="text-gray-600 mb-6">{state.error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
           >
             Retry
           </button>
@@ -178,12 +189,10 @@ export default function OrderFulfillment() {
 
   if (state.orders.length === 0) {
     return (
-      <div className="bg-white shadow rounded-lg p-6">
+      <div className="bg-white shadow rounded-lg p-8">
         <div className="text-center">
-          <div className="text-gray-500 text-lg font-semibold mb-2">
-            No Approved Orders
-          </div>
-          <p className="text-gray-600">
+          <h3 className="text-lg font-medium text-gray-900 mb-2">No Approved Orders</h3>
+          <p className="text-gray-500">
             There are currently no orders ready for shipment.
           </p>
         </div>
@@ -263,7 +272,7 @@ export default function OrderFulfillment() {
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                   <button
-                    className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded text-sm disabled:bg-gray-400"
+                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     onClick={() => handleShipOrderClick(order.id)}
                     disabled={shippingState.isShipping}
                   >
@@ -278,18 +287,18 @@ export default function OrderFulfillment() {
 
       {/* Ship Order Modal */}
       {shippingState.showShipModal && (
-        <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-          <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-            <div className="mt-3 text-center">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">
+        <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50 flex items-center justify-center">
+          <div className="relative mx-auto p-6 border border-gray-200 w-full max-w-md shadow-xl rounded-lg bg-white">
+            <div className="text-center">
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
                 Ship Order
               </h3>
-              <p className="text-sm text-gray-500 mb-4">
+              <p className="text-sm text-gray-500 mb-6">
                 Order ID: {shippingState.shippingOrderId?.substring(0, 8)}...
               </p>
 
-              <div className="mb-4">
-                <label htmlFor="shippedBy" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="mb-6">
+                <label htmlFor="shippedBy" className="block text-sm font-medium text-gray-700 mb-2 text-left">
                   Shipped by (your name):
                 </label>
                 <input
@@ -301,14 +310,15 @@ export default function OrderFulfillment() {
                     shippedBy: e.target.value,
                     error: null
                   }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   placeholder="Enter your name"
                   disabled={shippingState.isShipping}
+                  autoFocus
                 />
               </div>
 
               {shippingState.error && (
-                <div className="mb-4 p-2 bg-red-100 border border-red-400 text-red-700 rounded">
+                <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-left">
                   {shippingState.error}
                 </div>
               )}
@@ -317,14 +327,14 @@ export default function OrderFulfillment() {
                 <button
                   onClick={handleShipOrderCancel}
                   disabled={shippingState.isShipping}
-                  className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded disabled:bg-gray-200"
+                  className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleShipOrderConfirm}
                   disabled={shippingState.isShipping || !shippingState.shippedBy.trim()}
-                  className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded disabled:bg-gray-400"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   {shippingState.isShipping ? 'Shipping...' : 'Ship Order'}
                 </button>
