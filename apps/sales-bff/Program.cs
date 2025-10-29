@@ -1,4 +1,6 @@
+using InventoryPlatform.Application.Products;
 using InventoryPlatform.Infrastructure.Persistence;
+using InventoryPlatform.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +18,9 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
+
+// repo registration
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 // Swagger + minimal API setup
 builder.Services.AddEndpointsApiExplorer();
