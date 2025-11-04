@@ -20,7 +20,7 @@ public class ProductRepository : IProductRepository
             .FirstOrDefaultAsync(p => p.Id == id, ct);
     }
 
-    public async Task<IReadOnlyList<Product?>> GetAllAsync(CancellationToken ct)
+    public async Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken ct)
     {
         return await _db.Products
             .AsNoTracking()
