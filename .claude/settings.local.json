@@ -24,7 +24,8 @@
       "Bash(npm install:*)",
       "Bash(dotnet --version)",
       "Bash(dotnet build:*)",
-      "Bash(curl http://localhost:5087/health)"
+      "Bash(curl http://localhost:5087/health)",
+      "Bash(curl http://localhost:5087/api/products)"
     ],
     "deny": [],
     "ask": []

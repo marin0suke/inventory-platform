@@ -1,12 +1,4 @@
-// this will follow a cqrs handler pattern (is my guess)
-// app layer needs repo info. 
-
-
-using InventoryPlatform.Application.Products;
-
 namespace InventoryPlatform.Application.Products.UseCases;
-
-// do i need a record here?
 public class GetAllProductsQuery
 {
     private readonly IProductRepository _productRepository;
