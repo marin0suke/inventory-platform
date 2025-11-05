@@ -16,8 +16,7 @@ const string DevCors = "DevCors";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(DevCors, policy =>
-    
-        policy.WithOrigins("http://localhost:5176")  // Sales web (TBD)
+        policy.WithOrigins("http://localhost:5177")  // Sales web
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
