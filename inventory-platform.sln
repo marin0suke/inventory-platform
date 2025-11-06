@@ -18,6 +18,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryPlatform.Tests", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Warehouse.Bff.Api", "apps\warehouse-bff\Warehouse.Bff.Api.csproj", "{E6AD11B3-8456-45F2-A0EE-65DA7C52827B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sales-bff", "apps\sales-bff\sales-bff.csproj", "{F9A26CE1-BF10-4256-9D5D-6580103232DF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -48,6 +50,10 @@ Global
 		{E6AD11B3-8456-45F2-A0EE-65DA7C52827B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E6AD11B3-8456-45F2-A0EE-65DA7C52827B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E6AD11B3-8456-45F2-A0EE-65DA7C52827B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9A26CE1-BF10-4256-9D5D-6580103232DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9A26CE1-BF10-4256-9D5D-6580103232DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9A26CE1-BF10-4256-9D5D-6580103232DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9A26CE1-BF10-4256-9D5D-6580103232DF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -58,6 +64,7 @@ Global
 		{D8978EEE-9CF1-41B3-AB11-8ACA8E04D554} = {8D3ED4D5-77BE-403D-A5D3-DB21D5580F69}
 		{22D1E1B1-A8C8-41E5-AF55-63C8BEBE5EBF} = {8D3ED4D5-77BE-403D-A5D3-DB21D5580F69}
 		{E6AD11B3-8456-45F2-A0EE-65DA7C52827B} = {1787FE1D-075E-9E68-7218-25F1BD1BBEAB}
+		{F9A26CE1-BF10-4256-9D5D-6580103232DF} = {1787FE1D-075E-9E68-7218-25F1BD1BBEAB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {11EB48E0-7AA4-4629-A619-91AE04D87059}

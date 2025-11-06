@@ -21,7 +21,11 @@
       "Bash(sqlite3:*)",
       "Bash(npm run build:*)",
       "Bash(npm uninstall:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet build:*)",
+      "Bash(curl http://localhost:5087/health)",
+      "Bash(curl http://localhost:5087/api/products)"
     ],
     "deny": [],
     "ask": []
