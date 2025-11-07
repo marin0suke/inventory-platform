@@ -16,8 +16,7 @@ const string DevCors = "DevCors";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(DevCors, policy =>
-    
-        policy.WithOrigins("http://localhost:5176")  // Sales web (TBD)
+        policy.WithOrigins("http://localhost:5177")  // Sales web
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
@@ -44,6 +43,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapGet("/health", () => "Sales BFF is running ✅");
+
+// --- GET all products ---
+app.MapGet("/api/products", async (GetAllProductsQuery query, CancellationToken ct) =>
+{
+    var products = await query.ExecuteAsync(ct);
+    return Results.Ok(products);
+});
 
 // --- Seed endpoint: populate Products table with demo data ---
 // This endpoint should be called ONCE after the database is created
