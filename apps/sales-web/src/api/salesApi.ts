@@ -1,6 +1,7 @@
 import { api } from './baseApi';
 
 export type Product = { // should match ProductDto
+    id: string,
     name: string,
     description: string,
     price: number,

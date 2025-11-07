@@ -12,6 +12,7 @@ public class GetAllProductsQuery
     {
         var product = await _productRepository.GetAllAsync(ct);
         return product.Select(p => new ProductDto(
+            p.Id,
             p.Name,
             p.Description,
             p.Price

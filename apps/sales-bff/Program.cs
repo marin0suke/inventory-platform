@@ -44,6 +44,13 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/health", () => "Sales BFF is running ✅");
 
+// --- GET all products ---
+app.MapGet("/api/products", async (GetAllProductsQuery query, CancellationToken ct) =>
+{
+    var products = await query.ExecuteAsync(ct);
+    return Results.Ok(products);
+});
+
 // --- Seed endpoint: populate Products table with demo data ---
 // This endpoint should be called ONCE after the database is created
 // After calling it, you can comment it out or delete it
